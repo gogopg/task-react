@@ -22,9 +22,8 @@ export function countDone(tasks: SimpleTask[]): Counters {
 
 // TODO 01: (기초) 모든 task 의 title 만 배열로 반환하세요. lodash 나 Array.prototype.map 중 아무거나 사용 가능.
 export function pluckTitles(tasks: SimpleTask[]): string[] {
-  // 예: [{title: 'a'}, {title: 'b'}] -> ['a','b']
-  // 구현하세요.
-  return [] as string[] // <- 수정 필요
+    const result = tasks.map((t) => t.title)
+    return result
 }
 
 // TODO 02: (기초) priority 가 'high' > 'medium' > 'low' 순으로 정렬되도록 구현하세요.
