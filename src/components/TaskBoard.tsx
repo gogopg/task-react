@@ -47,14 +47,19 @@ export function TaskBoard({ projectId }: TaskBoardProps) {
     refresh()
   }
 
-  async function handleCreate() {
-    if (!projectId) return
-    // TODO 11: (로직개선) title 을 trim 하고, 빈 문자열이면 생성하지 않도록 하세요.
-    // 추가 요구: 같은 제목의 task 가 이미 있는 경우 생성하지 않도록 방지하세요. (lodash 사용 가능)
-    await createTask(projectId, title)
-    setTitle('')
-    refresh()
-  }
+    async function handleCreate() {
+        if (!projectId) return
+        // TODO 11: (로직개선) title 을 trim 하고, 빈 문자열이면 생성하지 않도록 하세요.
+        // 추가 요구: 같은 제목의 task 가 이미 있는 경우 생성하지 않도록 방지하세요. (lodash 사용 가능)
+        const trimTitle = _.trim(title);
+
+        const index = _.findIndex(tasks, (task) => task.title === trimTitle)
+        if(trimTitle && index === -1) {
+            await createTask(projectId, trimTitle)
+        }
+        setTitle('')
+        refresh()
+    }
 
   if (!projectId) return <div>Select a project</div>
 
